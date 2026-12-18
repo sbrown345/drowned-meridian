@@ -1,0 +1,11 @@
+{
+  "prg": "bin/release/TheDrownedMeridian.prg",
+  "baselines": "perf",
+  "scenarios": [
+    {
+      "name": "press",
+      "script": "wait 1s",
+      "measure": "press enter; wait 300ms"
+    }
+  ]
+}
