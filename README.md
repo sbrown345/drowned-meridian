@@ -2,6 +2,15 @@
 
 A point-and-click adventure for the Garmin fenix 9 Pro (round 466x466 touch screen). Azores, April 1937: a telegraphist-diver, a ghost signal in her dead grandfather's code, a stone horseman pointing west, and the thing that has been holding up the sea since Plato's day. Inspired by classic 1990s European point-and-click adventures and 1930s pulp exploration. Every clue rests on a real, half-forgotten source (see [STORY.md](STORY.md)).
 
+<p align="center">
+  <a href="media/harbour.mp4"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="media/harbour.png">
+    <img src="media/harbour-preview.png" width="300" alt="Nell leaves the lamplit telegraph office and walks to the harbour.">
+  </picture></a>
+</p>
+
+**[Walk from the office to the harbour (MP4)](media/harbour.mp4)** · Recorded in [monkeyjump](https://github.com/sbrown345/monkeyjump).
+
 Paintings generated with Nano Banana (Gemini image generation); see `art/raw/MANIFEST.md`. Sound effects are synthesised by `tools/audio.ts`.
 
 ## Play
