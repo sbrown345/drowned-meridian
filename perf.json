@@ -1,5 +1,5 @@
 {
-  "prg": "bin/release/TheDrownedMeridian.prg",
+  "prg": "bin/release/Dm.prg",
   "baselines": "perf",
   "scenarios": [
     {
