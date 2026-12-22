@@ -37,7 +37,7 @@ export async function depthLayers(sceneId: string, bgPath: string, depthPath: st
   const dimg = await resize(await load(depthPath), size, size);
   const depth = new Uint8Array(size * size);
   for (let i = 0; i < depth.length; i++) depth[i] = Math.round((dimg.d[i * 4]! + dimg.d[i * 4 + 1]! + dimg.d[i * 4 + 2]!) / 3);
-  // Some of Neon's maps keep the painting's dark ink lines; a 5x5 closing (max then min) removes lines thinner than
+  // Some of the generated maps keep the painting's dark ink lines; a 5x5 closing (max then min) removes lines thinner than
   // the window without moving object edges.
   close(depth, size, 2);
 

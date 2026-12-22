@@ -84,7 +84,7 @@ function magentaScore(r: number, g: number, b: number): number {
   return Math.min(r, b) - g;
 }
 
-// Neon's image tool has no alpha, so sprites come on flat #FF00FF: remove it, soften the edge, pull the pink fringe out.
+// The image generator has no alpha, so sprites come on flat #FF00FF: remove it, soften the edge, pull the pink fringe out.
 export function keyMagenta(img: Rgba): Rgba {
   const { w, h } = img;
   const d = new Uint8ClampedArray(img.d);

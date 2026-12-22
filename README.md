@@ -11,7 +11,7 @@ A point-and-click adventure for the Garmin fenix 9 Pro (round 466x466 touch scre
 
 **[Walk from the office to the harbour (MP4)](media/harbour.mp4)** · Recorded in [monkeyjump](https://github.com/sbrown345/monkeyjump).
 
-Paintings generated with Nano Banana (Gemini image generation); see `art/raw/MANIFEST.md`. Sound effects are synthesised by `tools/audio.ts`.
+Paintings generated with Nano Banana (Gemini image generation); see [art/raw/MANIFEST.md](art/raw/MANIFEST.md). Sound effects are synthesised by `tools/audio.ts`.
 
 ## Play
 
@@ -40,11 +40,11 @@ bun tools/walkthrough.ts           # play the whole game in mj and check every p
 mj run . "wait 1s; tap 233 320; wait 2s; shot out/a.png"
 ```
 
-`bun tools/grid.ts bg_name` draws a coordinate grid over a background, for placing hotspots.
+`tools/walkthrough.ts` looks for monkeyjump in `../monkeyjump`; set `MJ` to its folder if yours is elsewhere. `bun tools/grid.ts bg_name` draws a coordinate grid over a background, for placing hotspots.
 
 ## How it's made
 
 - `game/` is the whole game as TypeScript data: scenes, hotspots, items, dialogue trees and scripts (`game/dsl.ts`). `game/clips.ts` holds the scrapbook clippings.
-- `tools/build.ts` compiles scripts to a small bytecode (`P`), conditions (`C`) and item rules (`L`) in `gen/source/GameData.mc`, bakes Neon's paintings (magenta keyed, resized, Nell's walk sheet split into frames) and writes the audio. A missing painting gets a labelled stand-in, so logic can be tested before the art arrives.
+- `tools/build.ts` compiles scripts to a small bytecode (`P`), conditions (`C`) and item rules (`L`) in `gen/source/GameData.mc`, bakes the paintings (magenta keyed, resized, Nell's walk sheet split into frames) and writes the audio. A missing painting gets a labelled stand-in, so logic can be tested before the art arrives.
 - `source/Game.mc` runs the bytecode and owns the save; `source/View.mc` draws scenes, Nell, speech, the satchel, the scrapbook and the Morse minigame; `source/Fx.mc` adds lamp glow, water shimmer, dust, candles and the siphon recorder's ink line with additive blending.
-- `ART.md` is the brief Neon paints from; `art/raw/MANIFEST.md` records each prompt.
+- [ART.md](ART.md) is the brief the paintings were generated from; [art/raw/MANIFEST.md](art/raw/MANIFEST.md) records each prompt.
