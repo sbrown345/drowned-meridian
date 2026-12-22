@@ -1,9 +1,11 @@
+import { mkdirSync } from "node:fs";
 import sharp from "sharp";
 import { join } from "node:path";
 import { background, startArt } from "./art.ts";
 
 const S = 2;
 startArt();
+mkdirSync("out", { recursive: true });
 for (const name of process.argv.slice(2)) {
   await background(name);
   const lines: string[] = [];

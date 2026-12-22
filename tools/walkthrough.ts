@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 // Plays a solution through mj's debug build and checks every flag it should set. Usage: bun tools/walkthrough.ts [chapter]
 const ROOT = join(import.meta.dir, "..");
 const meta = JSON.parse(readFileSync(join(ROOT, "gen", "meta.json"), "utf8"));
-const MJ = process.env.MJ ?? join(ROOT, "../monkeyjump/src/cli.ts");
+const MJ = join(process.env.MJ ?? join(ROOT, "../monkeyjump"), "src/cli.ts");
 
 type Step = ["wait", number] | ["use" | "look", string] | ["with", string, string] | ["combine", string, string] | ["choose", string] | ["expect", string] | ["go", string] | ["shot", string];
 
