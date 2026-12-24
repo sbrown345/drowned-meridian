@@ -633,7 +633,7 @@ writeFileSync(
 
 const bitmapXml = art
   .bitmaps()
-  .map((b) => `    <bitmap id="${b.id}" filename="${b.file}" automaticPalette="false" packingFormat="png"/>`)
+  .map((b) => `    <bitmap id="${b.id}" filename="${b.file}" automaticPalette="false" packingFormat="${b.id.startsWith("bg_") ? "default" : "png"}"/>`)
   .join("\n");
 writeFileSync(join(GEN, "resources", "drawables", "drawables.xml"), `<drawables>\n${bitmapXml}\n</drawables>\n`);
 writeFileSync(join(GEN, "resources", "audio", "audio.xml"), `<resources>\n    <audios>\n${audio.map((a) => `        <audio id="${a.id}" filename="${a.file}"/>`).join("\n")}\n    </audios>\n</resources>\n`);

@@ -752,19 +752,23 @@ class DmView extends WatchUi.View {
         return (sayLines.size() + p - 1) / p;
     }
 
-    function wrap(dc, text, font, width) {
-        var out = [];
+    function splitWords(text) {
         var words = [];
-        var s = text;
         var start = 0;
-        var chars = s.toCharArray();
+        var chars = text.toCharArray();
         for (var i = 0; i <= chars.size(); i++) {
             if (i == chars.size() || chars[i] == ' ' || chars[i] == '\n') {
-                if (i > start) { words.add(s.substring(start, i)); }
+                if (i > start) { words.add(text.substring(start, i)); }
                 if (i < chars.size() && chars[i] == '\n') { words.add("\n"); }
                 start = i + 1;
             }
         }
+        return words;
+    }
+
+    function wrap(dc, text, font, width) {
+        var out = [];
+        var words = splitWords(text);
         var line = "";
         for (var i = 0; i < words.size(); i++) {
             var w = words[i];
@@ -783,16 +787,7 @@ class DmView extends WatchUi.View {
 
     // Word-wraps to the width of the round screen at each line's height.
     function wrapRound(dc, text, font, y0, lineH, margin) {
-        var words = wrap(dc, text, font, 10000);
-        var all = words.size() > 0 ? words[0] : "";
-        var tokens = [];
-        var start = 0;
-        for (var i = 0; i <= all.length(); i++) {
-            if (i == all.length() || all.substring(i, i + 1).equals(" ")) {
-                if (i > start) { tokens.add(all.substring(start, i)); }
-                start = i + 1;
-            }
-        }
+        var tokens = splitWords(text);
         var out = [];
         var line = "";
         var y = y0;
@@ -1071,7 +1066,7 @@ class DmView extends WatchUi.View {
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
         if (mode == M_TITLE) { drawTitle(dc); return; }
-        drawScene(dc);
+        if (mode != M_SCRAP) { drawScene(dc); }
         if (mode == M_INV) { drawInv(dc); }
         else if (mode == M_MENU) { drawMenu(dc); }
         else if (mode == M_SCRAP) { drawScrap(dc); }
