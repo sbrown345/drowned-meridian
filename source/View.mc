@@ -1195,7 +1195,7 @@ class DmView extends WatchUi.View {
             dc.setColor(0xFFFFFF, Graphics.COLOR_TRANSPARENT);
             dc.fillCircle(x, y, 2);
             dc.setColor(0xFFD060, Graphics.COLOR_TRANSPARENT);
-            dc.drawCircle(x, y, 10 + pulse * 3);
+            dc.drawCircle(x, y, 9 + pulse * 2);
         }
     }
 
