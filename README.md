@@ -50,3 +50,5 @@ mj run . "wait 1s; tap 233 320; wait 2s; shot out/a.png"
 - `tools/build.ts` compiles scripts to a small bytecode (`P`), conditions (`C`) and item rules (`L`) in `gen/source/GameData.mc`, bakes the paintings (magenta keyed, resized, Nell's walk sheet split into frames) and writes the audio. A missing painting gets a labelled stand-in, so logic can be tested before the art arrives.
 - `source/Game.mc` runs the bytecode and owns the save; `source/View.mc` draws scenes, Nell, speech, the satchel, the scrapbook and the Morse minigame; `source/Fx.mc` adds lamp glow, water shimmer, dust, candles and the siphon recorder's ink line with additive blending.
 - [ART.md](ART.md) is the brief the paintings were generated from; [art/raw/MANIFEST.md](art/raw/MANIFEST.md) records each prompt.
+
+The web page has four tabs of the game's own in DevTools: every hotspot in the scene and what hides it, one frame taken apart into its layers, what opens what in the story, and the script as it runs. They give the puzzles away. Make the page with `mj web . out/drowned-meridian.html --build --debug`, then open DevTools.
