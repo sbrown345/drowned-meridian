@@ -1,5 +1,7 @@
 # The Drowned Meridian
 
+> **Game / tech demo.** **Purpose:** Prove that a small adventure engine on a watch can run a whole point-and-click game from data: scenes, dialogue and puzzles written in TypeScript and compiled to a bytecode the watch plays. **Goal:** Be a complete adventure from title to ending, with 14 painted scenes to walk behind and through, conversations, item puzzles and saves, all played by tapping a round screen.
+
 A point-and-click adventure for the Garmin fenix 9 Pro (round 466x466 touch screen). Azores, April 1937: a telegraphist-diver, a ghost signal in her dead grandfather's code, a stone horseman pointing west, and the thing that has been holding up the sea since Plato's day. Inspired by classic 1990s European point-and-click adventures and 1930s pulp exploration. Every clue rests on a real, half-forgotten source (see [STORY.md](STORY.md)).
 
 <p align="center">
